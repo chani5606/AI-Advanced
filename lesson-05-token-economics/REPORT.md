@@ -123,5 +123,5 @@ The decision
 
 - **הפלט של `gate.py --config baseline`, השורה שחסמה:**
   `GATE FAILED: cost_per_task: 0.01577 > 0.008 (over budget)` (כל כללי האיכות עברו, ו־p95 13.92 ≤ 15)
-- **PR שעבר (`ACTIVE = "cascade"`):** `gate.py --config cascade --approve` → `GATE PASSED` (cost 0.0019 ≤ 0.008, p95 13.52 ≤ 15). `baseline.json` נשמר עם 28/30 משימות שעברו. ה־PR כולל את `research/configs.py` ואת `baseline.json`.
-- **PR שנחסם (`ACTIVE = "haiku"`): איזה כלל חסם?** שלושה כללים: `task_pass_rate: 0.800 < 0.9`, `must_not_say: 0.911 < 0.95` (מחירים ישנים), ו־regression מול baseline.json: `passed in cascade (approved), fail now: y01, t01, m04, m06`. העלות (0.0005) דווקא עוברת. השער חוסם על **איכות**, לא על תקציב.
+- **PR שעבר (`ACTIVE = "cascade"`):** `gate.py --config cascade --approve` → `GATE PASSED` (cost 0.0019 ≤ 0.008, p95 13.52 ≤ 15). `baseline.json` נשמר עם 28/30 משימות שעברו. ה־PR כולל את `research/configs.py` ואת `baseline.json`. ב־CI: https://github.com/chani5606/AI-Advanced/pull/1 , בדיקה `gate` עברה ✅, ה־PR מוזג.
+- **PR שנחסם (`ACTIVE = "haiku"`): איזה כלל חסם?** שלושה כללים: `task_pass_rate: 0.800 < 0.9`, `must_not_say: 0.911 < 0.95` (מחירים ישנים), ו־regression מול baseline.json: `passed in cascade (approved), fail now: y01, t01, m04, m06`. העלות (0.0005) דווקא עוברת. השער חוסם על **איכות**, לא על תקציב. ב־CI: https://github.com/chani5606/AI-Advanced/pull/2 , בדיקה `gate` נכשלה ❌ עם `RegressionError: must_not_say: 0.911 < 0.95; task_pass_rate: 0.800 < 0.9; baseline: passed in cascade (approved), fail now: y01, t01, m04, m06`.
