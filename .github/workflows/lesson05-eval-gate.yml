@@ -1,6 +1,7 @@
 # Lesson 05 gate: on every PR that changes the research agent, its configuration or the evals, run the experiment
 # and block the merge when quality drops, or when the agent becomes too expensive or too slow (thresholds.json).
 # Needs two repository secrets: LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY.
+# No dataset_name: gate.py then runs on the local task files (the same 30 tasks).
 name: lesson05-research-agent-gate
 
 on:
@@ -39,6 +40,5 @@ jobs:
           langfuse_secret_key: ${{ secrets.LANGFUSE_SECRET_KEY }}
           langfuse_base_url: https://cloud.langfuse.com
           experiment_path: lesson-05-token-economics/gate.py
-          dataset_name: research/ofek-regression
           should_skip_sdk_installation: "true"
           github_token: ${{ github.token }}

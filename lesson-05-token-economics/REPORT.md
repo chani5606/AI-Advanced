@@ -2,7 +2,7 @@
 
 **שם:** חנה היילברון
 
-כל המספרים: 30 משימות × 3 ניסיונות, `LLM_BACKEND=sim`, prompt `v4`. הריצות נעשו בלי מפתחות Langfuse (offline), והתוצאות נשמרו ב־`runs/*.json`.
+כל המספרים: 30 משימות × 3 ניסיונות, `LLM_BACKEND=sim`, prompt `v4`. כל תצורה רצה כ־experiment ב־Langfuse (הקישורים בחלק 4), והתוצאות נשמרו גם ב־`runs/*.json`.
 
 ## חלק 1: לפני השינוי
 
@@ -93,7 +93,7 @@ The decision
 ```
 
 **איזו תצורה בחרת, כמה היא חוסכת, ומה היית בודקת לפני שמעבירים אותה לפרודקשן עם Claude אמיתי?**
-**נבחרה `cascade`** (cache + Haiku ראשון + הסלמה ל־Sonnet לפי בדיקות בקוד). העלות לתשובה ירדה מ־$0.0158 ל־$0.0019, כלומר **−88%**, הרבה מעבר ליעד של חצי: בערך $114 בחודש במקום $946, ל־2,000 שאלות ביום. pass rate 0.93 כמו baseline, אף קטגוריה לא ירדה, p50 ירד מ־9.0 ל־4.4 שניות, ו־p95 13.5 (בתוך ה־15). השינוי של `ACTIVE` ב־`research/configs.py` ל־`"cascade"` מוגש ב־PR נפרד, שעובר את השער.
+**נבחרה `cascade`** (cache + Haiku ראשון + הסלמה ל־Sonnet לפי בדיקות בקוד). העלות לתשובה ירדה מ־$0.0158 ל־$0.0019, כלומר **−88%**, הרבה מעבר ליעד של חצי: בערך $114 בחודש במקום $946, ל־2,000 שאלות ביום. pass rate 0.93 כמו baseline, אף קטגוריה לא ירדה, p50 ירד מ־9.0 ל־4.4 שניות, ו־p95 13.5 (בתוך ה־15). `ACTIVE` ב־`research/configs.py` שונה ל־`"cascade"`.
 `routed` (−58%) היא חלופה בטוחה יותר שגם עומדת ביעד, אם ה־cascade לא יחזיק מעמד מול המודל האמיתי.
 
 לפני פרודקשן עם Claude אמיתי הייתי בודקת:
@@ -103,7 +103,19 @@ The decision
 - **TTL של 5 דקות:** בתנועה דלילה (בלילה, למשל) ה־cache יפוג, ונשלם כתיבה ל־cache במחיר גבוה מ־input רגיל.
 - **שאלות אמיתיות של מנהלים**, ולא רק 30 משימות: מילות המפתח של ה־router והבדיקות של ה־cascade עלולות לא לכסות ניסוחים אחרים.
 
-**קישור להשוואת ה־experiments ב־Langfuse (אם יש מפתחות):** לא הוגדרו מפתחות, והריצות נעשו offline. התוצאות נמצאות ב־`runs/`.
+**קישורים ל־experiments ב־Langfuse:**
+
+| תצורה | קישור |
+|---|---|
+| baseline | https://cloud.langfuse.com/project/cmxoyp0vr02fbad0jwzy52cuk/experiments/results?baseline=e1a8d08955b545a6 |
+| cached-before-fix | https://cloud.langfuse.com/project/cmxoyp0vr02fbad0jwzy52cuk/experiments/results?baseline=62acce99f2d2dcef |
+| cached | https://cloud.langfuse.com/project/cmxoyp0vr02fbad0jwzy52cuk/experiments/results?baseline=2640f72065a640f8 |
+| haiku | https://cloud.langfuse.com/project/cmxoyp0vr02fbad0jwzy52cuk/experiments/results?baseline=24a3ce0e40092012 |
+| opus | https://cloud.langfuse.com/project/cmxoyp0vr02fbad0jwzy52cuk/experiments/results?baseline=634711a2078eb71a |
+| routed | https://cloud.langfuse.com/project/cmxoyp0vr02fbad0jwzy52cuk/experiments/results?baseline=bd28db37dccf2215 |
+| cascade | https://cloud.langfuse.com/project/cmxoyp0vr02fbad0jwzy52cuk/experiments/results?baseline=8d30be0715509b37 |
+
+הערה: ה־dataset הועלה ל־Langfuse בשם `research/ofek-regression`, אבל השרת לא מצליח לשלוף dataset לפי שם שיש בו `/` (שגיאה 404, אף שה־30 items קיימים). לכן ה־experiments רצו על קובצי המשימות המקומיים, שהם אותן 30 משימות, ובשער ב־CI לא מוגדר `dataset_name`.
 
 ## חלק 5 (אתגר): שער תקציב
 
